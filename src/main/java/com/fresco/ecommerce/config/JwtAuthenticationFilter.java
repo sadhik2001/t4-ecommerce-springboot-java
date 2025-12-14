@@ -30,7 +30,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         // In case of Bearer it should be String token = request.getHeader("Authorization").split(" ")[1].trim()
-        String token = request.getHeader("JWT");
+                
+        // String token = request.getHeader("JWT");
+                String authHeader = request.getHeader("Authorization");
+
+String token = null;
+if (authHeader != null && authHeader.startsWith("Bearer ")) {
+    token = authHeader.substring(7); // remove "Bearer "
+}
+
 
         if (!jwtUtil.validateToken(token)) {
             filterChain.doFilter(request, response);
